@@ -42,7 +42,7 @@ Pour ça, il faut:
 1. préciser à git quels sont les fichiers qu'on veut include dans notre commit
 2. faire notre commit
 
-Pour le 1, indice: la commande `git status` ce qu'il faut faire:
+Pour le 1, indice: la commande `git status` indique ce qu'il faut faire:
 ```bash
 > git add code.py
 ```
