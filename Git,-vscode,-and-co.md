@@ -19,7 +19,7 @@ Initialized empty Git repository in /tmp/projet/.git/
 ```
 > [!NOTE]
 > - `git init` permet de créer un nouveau repo git (un dossier `.git` est ajouté à votre répertoire courant, il contiendra tout l'historique créé par git).  
-> - `--initial-branch master` permet de précisez que la **branche principale** de notre projet sera "master". Nous verrons le concept des branches plus tard.
+> - `--initial-branch master` permet de préciser que la **branche principale** de notre projet sera "master". Nous verrons le concept des branches plus tard.
 
 ## Faire son premier commit
 
