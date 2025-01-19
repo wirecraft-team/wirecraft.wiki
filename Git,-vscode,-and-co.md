@@ -12,11 +12,14 @@ Créez un dossier, entrez dedans, et faites initialisez votre repo (git créé u
 ```bash
 > mkdir projet
 > cd projet
-> git init
+> git init --initial-branch master
 Initialized empty Git repository in /tmp/projet/.git/
 > ls -a
 .       ..      .git
 ```
+> [!NOTE]
+> - `git init` permet de créer un nouveau repo git (un dossier `.git` est ajouté à votre répertoire courant, il contiendra tout l'historique créé par git).  
+> - `--initial-branch master` permet de précisez que la **branche principale** de notre projet sera "master". Nous verrons le concept des branches plus tard.
 
 ## Faire son premier commit
 
@@ -95,4 +98,102 @@ Sur VSCode:
 
 Bon, c'est cool tout ça, mais on va pas travailler seul, ça sert à rien si tout est en local!
 
+# Github & co...
+
+L'objectif, ce serait qu'au lieu d'avoir vos changements sur votre PC en local, ceux-ci soient disponible quelque part sur ✨ internet ✨ !  
+Et c'est pour ça que GitHub a été créé 😄 en gros, GitHub, c'est un peu un Google Drive conçut pour stocker votre projet, **ainsi que le dossier `.git`**, et qui est capable de le *lire*.
+
+## Créez un repo distant sur Github
+
+Pour publier votre super code, allez sur https://github.com/, et créez un nouveau "repo":  
+![image](https://github.com/user-attachments/assets/e5e41396-842c-441a-8d4e-4fc8d620a8dc)
+
+Donnez-lui un nom, définissez le en publique ou privé, ignorez pour l'instant tout ce qui est "README", ".gitignore" ou "license".
+
+## Liez votre repo local au repo distant
+
+Copiez le lien du repo github, et dans votre projet, faites:  
+```bash
+> git remote add origin https://github.com/AiroPi/projet.git
+```
+> [!NOTE]
+> - `git remote add` indique que vous allez ajouter un "endroit distant" où vous pourrez envoyer votre code.  
+> - `origin` est le nom par lequel on le désignera lorsque l'on voudra envoyer/récupérer des changements. On pourrait imaginer avoir plusieurs endroits distants où envoyer notre code, mais dans les faits il y en a qu'un seul dans 99% des cas, et le nom par convention est "origin".  
+> - `https://github.com/AiroPi/projet.git` est l'adresse où se trouve le répertoire distant. *Pensez à utiliser la votre*.
+
+> [!IMPORTANT]
+> Utilisez pour l'instant le lien commençant `https://`. Celui-ci vous demandera vos identifiants de connexion, mais nous verrons plus loins comment utiliser le lien commençant par `git@` (SSH), qui ne demandera plus d'entrer vos identifiants.
+
+## Envoyez votre projet sur GitHub
+
+Actuellement, votre historique (local) ressemble à ceci:  
+```mermaid
+%%{init: { 'gitGraph': {'mainBranchName': "master"}} }%%
+gitGraph
+    commit id: "Ajout fichier main.py"
+    commit id: "modification fichier main.py"
+```
+
+En revanche, sur le répertoire distant, il n'y a **rien** !
+
+Il est donc temps d'envoyer votre repo local sur Github !
+```bash
+> git push --set-upstream origin master   
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (6/6), 849 bytes | 849.00 KiB/s, done.
+Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/AiroPi/projet.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+```
+> [!NOTE]
+> - `git push` permet d'envoyer les modifications locales vers votre repo distant
+> - `--set-upstream` indique ici que notre branche locale `master` sera liée à la branche distante `master` du répertoire distant `origin` (qu'on a lié plus tôt). Ainsi, à l'avenir, on aura simplement à faire `git push` et git se souviendra que cette branche est liée à la branche `master` du répertoire distant `origin`.
+
+Vous voyez maintenant sur Github vos fichiers, vos 2 commits, votre branche `master`...  
+![image](https://github.com/user-attachments/assets/3a20c143-19ac-4183-bf21-6dea3fac18dc)
+
+> [!IMPORTANT]
+> Il est **important** de voir le repo distant sur Github comme un ordinateur qui contient un projet git, mais sur lequel vous ne pouvez pas vous connecter et faire vos changements directement. Toutes les modifications doivent être *envoyées* depuis un repo local.
+
+## Et si quelqu'un veut contribuer au projet ?
+
+Vous pouvez faire l'inverse: plutôt que d'envoyer vos modifications, vous pouvez les récupérer:  
+```bash
+> mkdir projet
+> cd projet
+> git init --initial-branch master
+Initialized empty Git repository in /tmp/.git/
+> git remote add origin https://github.com/AiroPi/projet.git
+> git pull --set-upstream origin master
+```
+> [!NOTE]
+> - `git pull` permet de récupérer les modifications distantes vers votre repo local
+> - `--set-upstream` indique ici que notre branche locale sur la quelle on est (`master`) sera liée à la branche distante nommée `master` pour le repo distant `origin`. Ainsi, à l'avenir, on aura simplement à faire `git pull` et git se souviendra que cette branche est liée à la branche `master` du répertoire distant `origin`.
+
+Mais bon, il est bien plus simple pour faire tout ça automatiquement !  
+```bash
+> git clone https://github.com/AiroPi/projet.git
+```
+
+Et voilà 😄 (privilégiez cette méthode, elle fait automatiquement tout ce qui a été fait dans l'exemple ci-dessus).
+
+# Branche par ci, branche par là... Qu'est-ce que c'est ??
+
+Une des choses qui fait la puissance de git, ce sont les **branches** !
+Maintenant que votre projet est sur Github, d'autres personnes peuvent contribuer en parallèle de vous !
+
+Et je vous rappel qu'avec git, il y a une **distinction** entre:
+- les modifications en cours faites à votre code
+- les modifications enregistrée (sous forme de **commit**) mais seulement sur votre repo local
+- les modifications enregistrée (sous forme de **commit**) et que vous avez envoyé sur le repo distant
+
+Tout ça peut amener à bien des problèmes 😵‍💫
+
+Par exemple:
+
+... TODO
 
