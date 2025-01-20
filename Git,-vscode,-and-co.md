@@ -377,7 +377,7 @@ Updating 909597c..c724dd0
 > [!TIP]
 > Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Pour fermer cette fenêtre:
 > - `nano`: faites CTRL+X, CTRL+C
-> - `emas`: faites CTRL+X, CTRL+C
+> - `emacs`: faites CTRL+X, CTRL+C
 > - `vim`: faites `:wq`
 
 
@@ -504,7 +504,7 @@ Merge made by the 'ort' strategy.
 > [!TIP]
 > Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Pour fermer cette fenêtre:
 > - `nano`: faites CTRL+X, CTRL+C
-> - `emas`: faites CTRL+X, CTRL+C
+> - `emacs`: faites CTRL+X, CTRL+C
 > - `vim`: faites `:wq`
 
 De la même manière que tout à l'heure, vous pouvez soit avoir des conflits et devoir les régler, soit le merge se fera tout seul !
@@ -515,3 +515,81 @@ Vous pouvez aussi faire ça automatiquement, avec:
 ```
 > [!NOTE]
 > - `--no-rebase` permet d'indiquer à git que, si le `pull` ne peut pas être faire directement (il y a des historiques de commits incompatibles), alors la stratégie par défaut ne sera pas `rebase` (et donc sera `merge`). Plus d'infos concernant cela plus tard.
+
+# Fichiers spéciaux
+
+On a vu plus tôt que git stockait ses données dans le dossier `.git`. Mais il existe d'autres fichiers spéciaux que git va interpréter.
+
+## `.gitignore`
+
+Le `.gitignore` est un simple fichier texte contenant une liste de fichiers / dossiers / patterns à ignorer. Ainsi, ces fichiers n'apparaitrons pas lorsque vous utilisez la commande `status` et vous ne pourrez pas les ajouter à vos commits.
+
+C'est particulièrement utile pour exclure les environnements virtuels (`venv`), les fichiers contenant des variables secrètes (`.env`), les fichiers de cache, etc...
+
+Pour un projet python, voilà un exemple que je vous conseil d'utiliser : https://github.com/AiroPi/dotfiles/blob/main/python-project/.gitignore
+
+> [!TIP]
+> Si vous avez déjà ajouté des fichiers dans votre projet git, les ajouter au `.gitignore` ne les retirera pas. Pour ça, vous pouvez utiliser la commande:  
+> ```bash
+> > git rm --cached `git ls-files -i -c --exclude-from=.gitignore`
+> ```
+> Puis faire un commit
+
+# Récapitulatif
+
+- Ajouter des fichiers à commit
+```bash
+> git add file1.json file2.py
+```
+- Faire un commit
+```bash
+> git commit -m "Message de commit"
+```
+- Faire un push
+```bash
+> git push
+```
+> [!NOTE]
+> Si la branche est nouvelle, ajoutez l'option `--set-upstream origin {branche}`
+- Faire un pull
+```bash
+> git pull
+```
+> [!NOTE]
+> Si vous avez une divergence entre la branche sur `origin` et la votre, ajoutez l'option `--no-rebase`
+- Changer de branche
+```bash
+git switch {branche}
+```
+- Créer une nouvelle branche
+```bash
+git switch -c {branche}
+```
+- Supprimer une branche
+```bash
+git branch -d {branche}
+```
+- Fusionner une branche dans votre branche actuelle
+```bash
+git merge {branche}
+```
+
+# Conseils et bonne pratiques
+
+- Faites des branches pour ajouter des fonctionnalités, par exemple avec le nom de la fonctionnalité
+- Lorsque vous travailler longtemps sur une branche, pensez à faire des merge de la branche principale de votre projet dans celle où vous travaillez, pour éviter au maximum d'avoir des conflits à la fin
+- Prenez l'habitude de faire la commande `pull` avant de faire la moindre modifications, et avant de faire un `commit`.
+
+# Problèmes classiques
+
+## Je ne peux pas faire de pull, il me dit que j'ai des changements en cours
+
+Si vous avez modifié des fichiers, mais que vous voulez faire un `pull` et que ça marche pas... git ne sera pas content ! Heureusement, il y a une méthode simple.
+
+Vous pouvez utiliser la commande `stash` pour vous sortir de là !  
+
+```bash
+> git stash
+> git pull
+> git stash pop
+```
