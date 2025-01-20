@@ -559,19 +559,19 @@ Pour un projet python, voilà un exemple que je vous conseil d'utiliser : https:
 > Si vous avez une divergence entre la branche sur `origin` et la votre, ajoutez l'option `--no-rebase`
 - Changer de branche
 ```bash
-git switch {branche}
+> git switch {branche}
 ```
 - Créer une nouvelle branche
 ```bash
-git switch -c {branche}
+> git switch -c {branche}
 ```
 - Supprimer une branche
 ```bash
-git branch -d {branche}
+> git branch -d {branche}
 ```
 - Fusionner une branche dans votre branche actuelle
 ```bash
-git merge {branche}
+> git merge {branche}
 ```
 
 # Conseils et bonne pratiques
