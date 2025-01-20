@@ -193,7 +193,103 @@ Et je vous rappel qu'avec git, il y a une **distinction** entre:
 
 Tout ça peut amener à bien des problèmes 😵‍💫
 
-Par exemple:
+## Exemple 1:
 
-... TODO
+Dans un cas normal, imaginons:
+- Romain a fait 2 commits sur master, et il push sur "origin/master" (la branche master du repo distant "origin")
+- Il refait un nouveau commit : il a donc 1 commit d'avance sur "origin/master"
 
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: romain/master
+    parallelCommits: true
+---
+
+gitGraph:
+  branch origin/master
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  checkout romain/master
+  commit id: " ba37400"
+  commit id: " bb9550f"
+  commit id: " e088bd3"
+```
+
+Dans ce cas, c'est simple : il a juste push ses changements sur "origin/master", et tout va bien !
+
+## Exemple 2:
+
+Cette fois-ci, il y a un peu de collaboration:
+- Romain a fait 2 commits sur master, et il a push sur origin/master
+- Quentin a récupéré la branche origin/master, a fait un nouveau commit, et à re-push sur origin/master
+- Romain n'a pas récupéré les changements de Quentin, et a fait un nouveau commit. 
+
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: romain/master
+    parallelCommits: true
+---
+
+gitGraph:
+  branch quentin/master
+  branch origin/master
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  commit id: "ec99310"
+  checkout romain/master
+  commit id: " ba37400"
+  commit id: " bb9550f"
+  commit id: " e088bd3"
+  checkout quentin/master
+  commit id: "  ba37400"
+  commit id: "  bb9550f"
+  commit id: "  ec99310"
+```
+
+Problème : la branche "origin/master" n'a pas le même historique que la branche "romain/master", alors qu'elles sont censé être les mêmes...
+Le push n'est donc pas possible!
+
+Comment éviter cela ?
+1. Avant de commit, Romain aurait du faire un "pull" pour récupérer les changements de Quentin
+2. Romain aurait pu travailler sur une branche séparée !
+3. Romain peut résoudre le soucis en faisant un "merge"
+
+### 1. Faire un pull avant de commit
+
+Prenez la bonne habitude de toujours utiliser la commande `pull` avant de faire le moindre commit.
+
+Dans ce cas, Romain aurait eu:
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: romain/master
+    parallelCommits: true
+---
+
+gitGraph:
+  branch quentin/master
+  branch origin/master
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  commit id: "ec99310"
+  checkout romain/master
+  commit id: " ba37400"
+  commit id: " bb9550f"
+  commit id: " ec99310"
+  commit id: " e088bd3"
+  checkout quentin/master
+  commit id: "  ba37400"
+  commit id: "  bb9550f"
+  commit id: "  ec99310"
+```
+
+Il aurait donc pu simplement ajouter son commit `e088bd3`, vu que tout l'historique de "origin/master" est aussi présent dans sa branche master ! Pas de soucis !
+
+### 2. Créer une branche séparée
+
+C'est là que ça se corse un peu !
