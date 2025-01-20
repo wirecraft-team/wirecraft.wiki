@@ -603,5 +603,6 @@ Il y aurait encore tellement de choses importantes à raconter...
 - La commande `checkout`, elle sert a quoi ?
 - Comment on revert un commit ?
 - C'est quoi, le `HEAD` ?
+- C'est quoi un fork ?
 
 Mais azy c'est déjà beaucoup...
