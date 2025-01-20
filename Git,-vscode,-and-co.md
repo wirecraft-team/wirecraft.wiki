@@ -602,5 +602,6 @@ Il y aurait encore tellement de choses importantes à raconter...
 - C'est quoi, un "rebase" ? C'est quoi un merge "fast-forward" ?
 - La commande `checkout`, elle sert a quoi ?
 - Comment on revert un commit ?
+- C'est quoi, le `HEAD` ?
 
 Mais azy c'est déjà beaucoup...
