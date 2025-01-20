@@ -593,3 +593,14 @@ Vous pouvez utiliser la commande `stash` pour vous sortir de là !
 > git pull
 > git stash pop
 ```
+
+# TODO
+
+Il y aurait encore tellement de choses importantes à raconter...
+
+- Les Pull Request, c'est quoi ?
+- C'est quoi, un "rebase" ? C'est quoi un merge "fast-forward" ?
+- La commande `checkout`, elle sert a quoi ?
+- Comment on revert un commit ?
+
+Mais azy c'est déjà beaucoup...
