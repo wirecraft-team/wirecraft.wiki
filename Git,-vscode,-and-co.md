@@ -203,7 +203,7 @@ Dans un cas normal, imaginons:
 ---
 config:
   gitGraph:
-    mainBranchName:master
+    mainBranchName: master
     parallelCommits: true
 ---
 
@@ -230,7 +230,7 @@ Cette fois-ci, il y a un peu de collaboration:
 ---
 config:
   gitGraph:
-    mainBranchName:master
+    mainBranchName: master
     parallelCommits: true
 ---
 
@@ -267,7 +267,7 @@ Dans ce cas, vous auiez eu:
 ---
 config:
   gitGraph:
-    mainBranchName:master
+    mainBranchName: master
     parallelCommits: true
 ---
 
@@ -375,10 +375,10 @@ Updating 909597c..c724dd0
 ...
 ```
 > [!TIP]
-> Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Cette fenêtre peut soit être ouverte avec:
-> - `nano`: faites alors CTRL+X, CTRL+C
-> - `emas`: faites alors CTRL+X, CTRL+C
-> - `vim`: faites alors `:wq`
+> Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Pour fermer cette fenêtre:
+> - `nano`: faites CTRL+X, CTRL+C
+> - `emas`: faites CTRL+X, CTRL+C
+> - `vim`: faites `:wq`
 
 
 Si les changements sur votre branche `new_branch` sont **compatibles** avec vos changements sur votre branche `master` alors la fusion se passera simplement et sans accros !
@@ -502,10 +502,10 @@ Merge made by the 'ort' strategy.
 > - `git merge origin/master`: ici, on voit bien qu'on traite `origin/master` comme une branche classique !
 
 > [!TIP]
-> Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Cette fenêtre peut soit être ouverte avec:
-> - `nano`: faites alors CTRL+X, CTRL+C
-> - `emas`: faites alors CTRL+X, CTRL+C
-> - `vim`: faites alors `:wq`
+> Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Pour fermer cette fenêtre:
+> - `nano`: faites CTRL+X, CTRL+C
+> - `emas`: faites CTRL+X, CTRL+C
+> - `vim`: faites `:wq`
 
 De la même manière que tout à l'heure, vous pouvez soit avoir des conflits et devoir les régler, soit le merge se fera tout seul !
 
