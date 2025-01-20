@@ -196,14 +196,14 @@ Tout ça peut amener à bien des problèmes 😵‍💫
 ## Exemple 1:
 
 Dans un cas normal, imaginons:
-- Romain a fait 2 commits sur master, et il push sur "origin/master" (la branche master du repo distant "origin")
-- Il refait un nouveau commit : il a donc 1 commit d'avance sur "origin/master"
+- vous avez fait 2 commits sur master, que vous avez push sur "origin/master" (la branche master du repo distant "origin")
+- vous faites un nouveau commit : vous avez donc 1 commit d'avance sur "origin/master"
 
 ```mermaid
 ---
 config:
   gitGraph:
-    mainBranchName: romain/master
+    mainBranchName:master
     parallelCommits: true
 ---
 
@@ -211,26 +211,26 @@ gitGraph:
   branch origin/master
   commit id: "ba37400"
   commit id: "bb9550f"
-  checkout romain/master
+  checkout master
   commit id: " ba37400"
   commit id: " bb9550f"
   commit id: " e088bd3"
 ```
 
-Dans ce cas, c'est simple : il a juste push ses changements sur "origin/master", et tout va bien !
+Dans ce cas, c'est simple : vous avez juste push vous changements sur "origin/master", et tout va bien ! (On parle de merge `fast-forward`)
 
 ## Exemple 2:
 
 Cette fois-ci, il y a un peu de collaboration:
-- Romain a fait 2 commits sur master, et il a push sur origin/master
-- Quentin a récupéré la branche origin/master, a fait un nouveau commit, et à re-push sur origin/master
-- Romain n'a pas récupéré les changements de Quentin, et a fait un nouveau commit. 
+- Vous avez fait 2 commits sur `master`, et les avez push sur `origin/master`
+- Quentin a récupéré la branche `origin/master`, a fait un nouveau commit, et à re-push sur `origin/master`
+- Vous n'avez pas récupéré les changements de Quentin, et vous avez fait un nouveau commit. 
 
 ```mermaid
 ---
 config:
   gitGraph:
-    mainBranchName: romain/master
+    mainBranchName:master
     parallelCommits: true
 ---
 
@@ -240,7 +240,7 @@ gitGraph:
   commit id: "ba37400"
   commit id: "bb9550f"
   commit id: "ec99310"
-  checkout romain/master
+  checkout master
   commit id: " ba37400"
   commit id: " bb9550f"
   commit id: " e088bd3"
@@ -250,24 +250,24 @@ gitGraph:
   commit id: "  ec99310"
 ```
 
-Problème : la branche "origin/master" n'a pas le même historique que la branche "romain/master", alors qu'elles sont censé être les mêmes...
+Problème : la branche `origin/master` n'a pas le même historique que votre branche `master`, alors qu'elles sont censé être les mêmes...
 Le push n'est donc pas possible!
 
 Comment éviter cela ?
-1. Avant de commit, Romain aurait du faire un "pull" pour récupérer les changements de Quentin
-2. Romain aurait pu travailler sur une branche séparée !
-3. Romain peut résoudre le soucis en faisant un "merge"
+1. Avant de commit, vous auriez du faire un "pull" pour récupérer les changements de Quentin
+2. Vous auriez pu travailler sur une branche séparée !
+3. Vous pouvez résoudre le soucis en faisant un "merge"
 
 ### 1. Faire un pull avant de commit
 
 Prenez la bonne habitude de toujours utiliser la commande `pull` avant de faire le moindre commit.
 
-Dans ce cas, Romain aurait eu:
+Dans ce cas, vous auiez eu:
 ```mermaid
 ---
 config:
   gitGraph:
-    mainBranchName: romain/master
+    mainBranchName:master
     parallelCommits: true
 ---
 
@@ -277,7 +277,7 @@ gitGraph:
   commit id: "ba37400"
   commit id: "bb9550f"
   commit id: "ec99310"
-  checkout romain/master
+  checkout master
   commit id: " ba37400"
   commit id: " bb9550f"
   commit id: " ec99310"
@@ -288,7 +288,7 @@ gitGraph:
   commit id: "  ec99310"
 ```
 
-Il aurait donc pu simplement ajouter son commit `e088bd3`, vu que tout l'historique de "origin/master" est aussi présent dans sa branche master ! Pas de soucis !
+Vous auriez donc pu simplement ajouter votre commit `e088bd3`, vu que tout l'historique de `origin/master` est aussi présent dans votre branche `master` ! Pas de soucis !
 
 ### 2. Travailler avec les branches
 
@@ -364,7 +364,7 @@ Switched to branch 'master'
 
 Une fois que vous avez fait tout ce que vous vouliez sur votre branche, l'interêt est quand même de fusionner vos changements avec ceux fait par les autres personnes de votre groupe !
 
-Pour ça, il y a la branche `merge`. Cette commande va **fusionner** la branche que vous **spécifiez** avec la branche **sur laquelle vous êtes**, en créant un "nouveau commit".
+Pour ça, il y a la commande `merge`. Cette commande va **fusionner** la branche que vous **spécifiez** avec la branche **sur laquelle vous êtes**, en créant un nouveau commit de merge.
 
 ```bash
 > git branch
@@ -374,12 +374,36 @@ Pour ça, il y a la branche `merge`. Cette commande va **fusionner** la branche 
 Updating 909597c..c724dd0
 ...
 ```
+> [!TIP]
+> Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Cette fenêtre peut soit être ouverte avec:
+> - `nano`: faites alors CTRL+X, CTRL+C
+> - `emas`: faites alors CTRL+X, CTRL+C
+> - `vim`: faites alors `:wq`
+
 
 Si les changements sur votre branche `new_branch` sont **compatibles** avec vos changements sur votre branche `master` alors la fusion se passera simplement et sans accros !
 
-Ce que j'entends pas "compatibles", c'est si les mêmes fichiers n'ont pas été modifiés aux mêmes endroits ! En effet, git est assez "intelligent" pour fusionner des changements si ceux-ci sont indépendants (création de fichier, modifications de fichiers différents, modifications de fonctions différentes dans un même fichier...)
+> [!NOTE]
+> Par "compatible", j'entend que des mêmes fichiers n'ont pas été modifiés aux mêmes endroits ! En effet, git est assez "intelligent" pour fusionner des changements si ceux-ci sont indépendants (création de fichier, modifications de fichiers différents, modifications de fonctions différentes dans un même fichier...)
 
-Mais si, par malheur, vous avez modifier la même ligne dans le même fichier (par exemple, vous avez modifié des imports), alors il y aura un **conflit**.
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: master
+---
+
+gitGraph:
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  branch new_branch
+  commit id: "e088bd3"
+  checkout master
+  commit id: "ec99310"
+  merge new_branch
+```
+
+Mais si, par malheur, vous avez modifié la même ligne dans le même fichier, alors il y aura un **conflit**.
 
 #### Régler un conflit
 
@@ -396,7 +420,7 @@ from sys import argv, exit
 from sys import argv, flags
 ```
 
-Il va donc vous prévenir, et entrer en mode "conflit":
+Il va donc vous prévenir, et entrer en mode "merge" tant que vous n'avez pas réglé les conflits:
 ```bash
 > git merge new_branch
 Auto-merging code.py
@@ -439,90 +463,55 @@ Une fois que c'est fait, cliquez sur "Complete merge", puis faites votre commit 
 
 Et voilà ! Vos branches sont fusionnées, et tout conflit est réglé ! Trop fort 😎 
 
+Nous verrons plus en détail les stratégies de merge !
+
 ### 3. Résoudre directement le conflit
 
-Commencez par faire un `pull` pour récupérer les changements fait par Quentin. Enfaite, quand vous faites la commande `pull`, git va exécuter la commande `fetch` pour télécharger depuis l'`origin` les changements dans la branche `origin/master`, puis va essayer de rajouter les nouveaux commits de la branche `origin/master` sur ceux de votre branche `master`.
+Enfaite, on peut voir la branche `origin/master` comme une branche différente de notre branche `master`.  
+Qui dit branches, dit merge !
 
-Seulement, cela fonctionne uniquement si tous les commits de votre branche `master` sont dans les commits de la branche `origin/master` et dans le même ordre.
-
+Ainsi, dans notre cas, on peut voir notre scénario comme ceci:
 ```mermaid
 ---
 config:
   gitGraph:
     mainBranchName: master
-    parallelCommits: true
 ---
 
-gitGraph:
-  branch origin/master
-  commit id: "ba37400"
-  commit id: "bb9550f"
-  commit id: "ec99310"
-  checkout master
-  commit id: " ba37400"
-  commit id: " bb9550f"
+gitGraph
+    commit
+    commit
+    branch origin/master
+    commit 
+    checkout master
+    commit
 ```
 
-Ici, pas de soucis.
-
-Mais dans notre cas, votre branche `master` a le commit `e088bd3` qui n'est **PAS** dans la branche `origin/master`.
-```mermaid
----
-config:
-  gitGraph:
-    mainBranchName: master
-    parallelCommits: true
----
-
-gitGraph:
-  branch origin/master
-  commit id: "ba37400"
-  commit id: "bb9550f"
-  commit id: "ec99310"
-  checkout master
-  commit id: " ba37400"
-  commit id: " bb9550f"
-  commit id: " e088bd3"
-```
-
-Lorsque vous essayez de faire un `pull`, vous aurez alors le message suivant:
+On peut alors faire les opérations suivantes pour régler nos soucis:
 ```bash
-> git pull
-hint: You have divergent branches and need to specify how to reconcile them.
-hint: You can do so by running one of the following commands sometime before
-hint: your next pull:
-hint:
-hint:   git config pull.rebase false  # merge
-hint:   git config pull.rebase true   # rebase
-hint:   git config pull.ff only       # fast-forward only
-hint:
-hint: You can replace "git config" with "git config --global" to set a default
-hint: preference for all repositories. You can also pass --rebase, --no-rebase,
-hint: or --ff-only on the command line to override the configured default per
-hint: invocation.
-fatal: Need to specify how to reconcile divergent branches.
+> git fetch origin master
+From https://github.com/AiroPi/projet
+ * branch            master     -> FETCH_HEAD
+> git merge origin/master
+Merge made by the 'ort' strategy.
+...
+> git push
 ```
+> [!NOTE]
+> - `git fetch origin master` permet de mettre à jour la branche `origin/master` en téléchargeant les nouveaux commits. **Cela ne change pas vos branches, donc votre code ne change pas directement**.
+> - `git merge origin/master`: ici, on voit bien qu'on traite `origin/master` comme une branche classique !
 
-C'est parce que git ne sais pas quelle *stratégie* appliquer.
+> [!TIP]
+> Lorsque vous faites `git merge`, s'il n'y a pas de conflit, git vous ouvre tout de suite une fenêtre pour noter le message du commit. Cette fenêtre peut soit être ouverte avec:
+> - `nano`: faites alors CTRL+X, CTRL+C
+> - `emas`: faites alors CTRL+X, CTRL+C
+> - `vim`: faites alors `:wq`
 
-Cela peut donc produire 2 cas: soit git arrive a faire un merge sans conflit, et donc vous propose de faire un commit disant "la branche `origin/master` a été merge dans la branche `master`" : dans ce cas, on aura quelque chose comme ça:
+De la même manière que tout à l'heure, vous pouvez soit avoir des conflits et devoir les régler, soit le merge se fera tout seul !
 
-```mermaid
----
-config:
-  gitGraph:
-    mainBranchName: romain/master
-    parallelCommits: true
----
-
-gitGraph:
-  branch origin/master
-  commit id: "ba37400"
-  commit id: "bb9550f"
-  commit id: "ec99310"
-  checkout romain/master
-  commit id: " ba37400"
-  commit id: " bb9550f"
-  commit id: " e088bd3"
-  merge origin/master
+Vous pouvez aussi faire ça automatiquement, avec:
+```bash
+> git pull --no-rebase
 ```
+> [!NOTE]
+> - `--no-rebase` permet d'indiquer à git que, si le `pull` ne peut pas être faire directement (il y a des historiques de commits incompatibles), alors la stratégie par défaut ne sera pas `rebase` (et donc sera `merge`). Plus d'infos concernant cela plus tard.
