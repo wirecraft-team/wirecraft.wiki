@@ -413,3 +413,116 @@ from sys import argv, exit
 >>>>>>> new_branch
 ```
 
+Ce qui est en haut, c'est la version `HEAD` (nous verrons plus tard ce que ça signifie vraiment) : en gros, c'est l'état de votre branche `master`. Ce qui est en dessous, c'est la version du code de votre branche `new_branch` que vous essayez de merge.
+
+Dans le cas présent, vous pouvez simplement remplacer tout ce bloc par une version qui concilie les deux:
+```py
+from sys import argv, flags, exit
+```
+
+Et faire un nouveau commit:
+```bash
+> git add code.py
+> git commit -m "Merge new_branch in master"
+```
+
+> [!WARNING]
+> Il faut savoir que git *ajoute* bien les lignes en `<<<<<<<`, `=======` et `>>>>>>>` DANS votre code. Il faut **les supprimer** avant de faire votre commit, sinon vous aurez du code invalide.
+
+Sur VSCode, vous pouvez corriger les conflits avec une "interface" qui vous montre les 2 versions, depuis laquelle vous pouvez choisir ce que vous voulez ajouter:  
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/58146efd-e0f0-4453-82c9-a05a4615e858" />
+
+En cliquant sur "Resolve in Merge Editor", vous aurez alors la version de la branche que vous souhaitez fusionner à gauche, celle de votre branche actuelle à droite, et le résultat en dessous. Vous pouvez éditer directement le résultat à la main, ou utiliser les boutons proposés:  
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/bd5a737b-26f7-4f28-8725-8f42e3a94613" />
+
+Une fois que c'est fait, cliquez sur "Complete merge", puis faites votre commit !
+
+Et voilà ! Vos branches sont fusionnées, et tout conflit est réglé ! Trop fort 😎 
+
+### 3. Résoudre directement le conflit
+
+Commencez par faire un `pull` pour récupérer les changements fait par Quentin. Enfaite, quand vous faites la commande `pull`, git va exécuter la commande `fetch` pour télécharger depuis l'`origin` les changements dans la branche `origin/master`, puis va essayer de rajouter les nouveaux commits de la branche `origin/master` sur ceux de votre branche `master`.
+
+Seulement, cela fonctionne uniquement si tous les commits de votre branche `master` sont dans les commits de la branche `origin/master` et dans le même ordre.
+
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: master
+    parallelCommits: true
+---
+
+gitGraph:
+  branch origin/master
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  commit id: "ec99310"
+  checkout master
+  commit id: " ba37400"
+  commit id: " bb9550f"
+```
+
+Ici, pas de soucis.
+
+Mais dans notre cas, votre branche `master` a le commit `e088bd3` qui n'est **PAS** dans la branche `origin/master`.
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: master
+    parallelCommits: true
+---
+
+gitGraph:
+  branch origin/master
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  commit id: "ec99310"
+  checkout master
+  commit id: " ba37400"
+  commit id: " bb9550f"
+  commit id: " e088bd3"
+```
+
+Lorsque vous essayez de faire un `pull`, vous aurez alors le message suivant:
+```bash
+> git pull
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+```
+
+C'est parce que git ne sais pas quelle *stratégie* appliquer.
+
+Cela peut donc produire 2 cas: soit git arrive a faire un merge sans conflit, et donc vous propose de faire un commit disant "la branche `origin/master` a été merge dans la branche `master`" : dans ce cas, on aura quelque chose comme ça:
+
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: romain/master
+    parallelCommits: true
+---
+
+gitGraph:
+  branch origin/master
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  commit id: "ec99310"
+  checkout romain/master
+  commit id: " ba37400"
+  commit id: " bb9550f"
+  commit id: " e088bd3"
+  merge origin/master
+```
