@@ -290,6 +290,126 @@ gitGraph:
 
 Il aurait donc pu simplement ajouter son commit `e088bd3`, vu que tout l'historique de "origin/master" est aussi présent dans sa branche master ! Pas de soucis !
 
-### 2. Créer une branche séparée
+### 2. Travailler avec les branches
 
 C'est là que ça se corse un peu !
+
+Créer une branche, ça revient à dire "je prend le code tel quel, et je m'isole de tous les autres futurs changements".  
+Reprenons notre super projet "projet".
+
+#### Créer une branche
+
+Avec la commande `branch`, vous pouvez lister les branches. Avec la commande `switch`, vous pouvez changer de branche!
+```bash
+> git branch
+* master
+> git switch -c new_branch
+Switched to a new branch 'new_branch'
+> git branch
+* new_branch
+  master
+```
+> [!NOTE]
+> - l'option `-c` permet de créer une nouvelle branche (`c`reate)
+
+Sur VSCode, vous pouvez voir la liste de vos branches en cliquant sur le nom de votre branche en bas à gauche de votre écran:  
+<img width="200" alt="image" src="https://github.com/user-attachments/assets/18b89153-ec6e-4f83-b3e7-87b783b4f8a7" />
+
+Vous pouvez alors voir la liste des vos branches (ainsi que les branches sur `origin`), et en créer une nouvelle:  
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/e34350a2-b042-46b7-b892-f28e86784286" />
+
+Si vous faites maintenant un commit, il sera sur la branche `new_branch`:
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: master
+---
+
+gitGraph:
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  branch new_branch
+  commit id: "e088bd3"
+```
+
+Maintenant, imaginons que quelqu'un a fait un commit sur `origin/master`, vous pouvez récupérer ce changement sur votre branche `master` sans soucis, vu que vos changements ne sont pas présents sur cette branche !
+
+```mermaid
+---
+config:
+  gitGraph:
+    mainBranchName: master
+---
+
+gitGraph:
+  commit id: "ba37400"
+  commit id: "bb9550f"
+  branch new_branch
+  commit id: "e088bd3"
+  checkout master
+  commit id: "ec99310"
+```
+
+Il faut bien noter que **tant que vous êtes sur votre branche, vous n'aurez pas les modifications apportées par les autres membres de votre groupe** !
+
+Vous pouvez bien sûr retourner sur la branche `master`, et dans ce cas, vous n'aurez pas les changements apportés sur votre branche !
+
+```bash
+> git switch master
+Switched to branch 'master'
+```
+
+#### Fusionner deux branches
+
+Une fois que vous avez fait tout ce que vous vouliez sur votre branche, l'interêt est quand même de fusionner vos changements avec ceux fait par les autres personnes de votre groupe !
+
+Pour ça, il y a la branche `merge`. Cette commande va **fusionner** la branche que vous **spécifiez** avec la branche **sur laquelle vous êtes**, en créant un "nouveau commit".
+
+```bash
+> git branch
+  new_branch
+* master
+> git merge new_branch
+Updating 909597c..c724dd0
+...
+```
+
+Si les changements sur votre branche `new_branch` sont **compatibles** avec vos changements sur votre branche `master` alors la fusion se passera simplement et sans accros !
+
+Ce que j'entends pas "compatibles", c'est si les mêmes fichiers n'ont pas été modifiés aux mêmes endroits ! En effet, git est assez "intelligent" pour fusionner des changements si ceux-ci sont indépendants (création de fichier, modifications de fichiers différents, modifications de fonctions différentes dans un même fichier...)
+
+Mais si, par malheur, vous avez modifier la même ligne dans le même fichier (par exemple, vous avez modifié des imports), alors il y aura un **conflit**.
+
+#### Régler un conflit
+
+Imaginons:
+- Dans notre code de base, on importe `from sys import argv` 
+- Dans la branche `new_branch`, on ajoute un import `from sys import argv, exit`
+- En parallèle, quelqu'un a ajouté dans la branche `master` un import `from sys import argv, flags`
+
+Quand on voudra alors merge `new_branch` dans `master`, git ne saura pas quoi faire avec les 2 versions de la ligne:  
+```py
+from sys import argv, exit
+```
+```py
+from sys import argv, flags
+```
+
+Il va donc vous prévenir, et entrer en mode "conflit":
+```bash
+> git merge new_branch
+Auto-merging code.py
+CONFLICT (content): Merge conflict in code.py
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Dans le fichier en conflit, git vous indique clairement le soucis:
+```py
+<<<<<<< HEAD
+from sys import argv, flags
+=======
+from sys import argv, exit
+>>>>>>> new_branch
+```
+
