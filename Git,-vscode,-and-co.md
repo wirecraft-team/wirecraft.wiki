@@ -601,6 +601,8 @@ Vous pouvez utiliser la commande `stash` pour vous sortir de là !
 > git stash pop
 ```
 
+Réglez les éventuels conflits que vous pourriez rencontrer :)
+
 # TODO
 
 Il y aurait encore tellement de choses importantes à raconter...
