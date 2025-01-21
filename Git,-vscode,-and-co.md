@@ -6,9 +6,16 @@ Pour commencer, git, ça sert a "versionner" son code, c'est à dire enregistrer
 
 Oubliez github, gitlab, etc... Commençons par simplement `git`, en local.
 
+## Vocabulaire
+
+- `repo`sitory (ou `dépôt` 🥖) : c'est un projet git, qui contient vos commits, vos branches, etc...
+- `commit` : c'est comme un "point de sauvegarde", vous sauvegardez les changements par rapport au précédent `commit`, avec un message, etc...
+- `branche` : nous verrons plus en détail de quoi il s'agit, mais une branche, c'est comme si vous créiez une nouvelle version en partant d'un `commit`
+- `remote` : c'est un "serveur" distant qui contient un `repo`, pour que plusieurs personnes y aient accès.
+
 ## Initialiser son repo
 
-Créez un dossier, entrez dedans, et faites initialisez votre repo (git créé un dossier `.git` qui contiendra l'historique des changements, etc...)  
+Créez un dossier, entrez dedans, et initialisez votre `repo`. 
 ```bash
 > mkdir projet
 > cd projet
@@ -19,7 +26,7 @@ Initialized empty Git repository in /tmp/projet/.git/
 ```
 > [!NOTE]
 > - `git init` permet de créer un nouveau repo git (un dossier `.git` est ajouté à votre répertoire courant, il contiendra tout l'historique créé par git).  
-> - `--initial-branch master` permet de préciser que la **branche principale** de notre projet sera "master". Nous verrons le concept des branches plus tard.
+> - `--initial-branch master` permet de préciser que la **branche principale** de notre projet sera "master". Nous verrons le concepte des branches plus tard.
 
 ## Faire son premier commit
 
@@ -50,7 +57,7 @@ Pour le 1, indice: la commande `git status` indique ce qu'il faut faire:
 Sur VSCode, ça revient à cliquer sur le "+" à côté du fichier:  
 <img width="285" alt="image" src="https://github.com/user-attachments/assets/b6b84d65-42af-46d0-b1a5-eb04471c6087" />
 
-Notre fichier est maintenant prêt à être "commit" (vous pouvez le voir si vous refaites la commande `git status`)  
+Notre fichier est maintenant prêt à être  `commit` (vous pouvez le voir si vous refaites la commande `git status`)  
 ```bash
 > git status
 ...
